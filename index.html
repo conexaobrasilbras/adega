@@ -355,21 +355,37 @@
     .age-warning-box > div { flex: 1; min-width: 0; }
     .age-warning-box img { height: 80px; flex: 0 0 auto; }
     @media (max-width: 520px) { .age-warning-box img { height: 54px; } .age-warning-box strong { font-size: 0.95rem; } }
+
+    header.hero { background: #0c0c0f; padding: 0; }
+    .hero-img { display: block; width: 100%; max-width: 1376px; height: auto; margin: 0 auto; }
+    .hero-fallback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    header.hero.no-cover { background: linear-gradient(180deg, #17171f 0%, #0c0c0f 100%); padding: 28px 16px; }
+    .hero.no-cover .hero-img { display: none; }
+    .hero.no-cover .hero-fallback { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+    .info-strip { text-align: center; padding: 18px 16px 6px; }
+    .info-strip .info-bar { margin-top: 10px; color: var(--text-main); font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <header>
-    <!-- LOGO: troque "logo.png" pelo caminho da sua logo (fica centralizada no topo) -->
+  <header class="hero">
+    <!-- CAPA: imagem "capa.jpg" exibida inteira (sem corte) -->
+    <img class="hero-img" src="capa.jpg" alt="Adega Irmãos Oliveira — Drinks prontos, é só pegar e curtir! A partir de R$ 12,50 • Qui a Dom 22h às 04h • Guarulhos SP" onerror="this.parentElement.classList.add('no-cover')" />
+    <div class="hero-fallback">
+      <h1>Adega Irmãos Oliveira</h1>
+      <p class="subtitle">DRINKS PRONTOS — É SÓ PEGAR E CURTIR!</p>
+    </div>
+  </header>
+
+  <section class="info-strip">
+    <!-- LOGO (opcional): troque "logo.png" pelo caminho da sua logo -->
     <img class="logo-slot" src="logo.png" alt="Logo Adega Irmãos Oliveira" onerror="this.style.display='none'" />
     <div class="badge">2 doses de 50 ml + 300 ml de energético + gelo saborizado</div>
-    <h1>Adega Irmãos Oliveira</h1>
-    <p class="subtitle">DRINKS PRONTOS — É SÓ PEGAR E CURTIR!</p>
     <p class="info-bar">
       Rua Pouso Alegre, 65 — Jardim Paraíso, Guarulhos, SP<br />
       Atendimento: Quinta a Domingo, das <strong>22h às 04h</strong>
     </p>
-  </header>
+  </section>
 
   <!-- AVISO +18: coloque as imagens na mesma pasta: "proibido-esquerda.png" (lado esquerdo) e "proibido-direita.png" (lado direito) -->
   <div class="age-warning">
