@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adega Irmãos Oliveira — Drinks Prontos & Delivery</title>
+  <style>
+    :root {
+      --bg-main: #0c0c0f;
+      --bg-card: #16161c;
+      --bg-card-hover: #1e1e26;
+      --gold: #f5b727;
+      --gold-dark: #c98f0a;
+      --text-main: #f7f7f9;
+      --text-muted: #b4b4c2;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1aa850;
+      --border: #2b2b36;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(180deg, #17171f 0%, #0c0c0f 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 28px 16px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 183, 39, 0.14);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: var(--gold);
+      font-size: 2rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .info-bar {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(245, 183, 39, 0.5);
+    }
+
+    .card-energy {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 4px 0 6px;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .btn-select {
+      width: 100%;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-select:hover {
+      background: var(--gold);
+      color: #111;
+    }
+
+    /* Painel de Compra do Combo Selecionado */
+    .checkout-panel {
+      margin-top: 32px;
+      background: #14141b;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .checkout-panel h2 {
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .selected-summary {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pay-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .pay-box strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .infinitepay-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #111;
+      background: var(--gold);
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      background: #0c0c0f;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+
+    .btn-wpp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #0b140e;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-wpp:hover {
+      background: var(--whatsapp-dark);
+      color: #fff;
+    }
+
+    footer {
+      background: #09090c;
+      border-top: 1px solid var(--border);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .social-links a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .notice { background: rgba(245,183,39,0.1); border: 1px dashed var(--gold); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.92rem; text-align: center; }
+    .notice a { color: var(--whatsapp); font-weight: 800; text-decoration: none; }
+    .step-title { color: var(--gold); font-size: 1.02rem; margin: 18px 0 10px; }
+    .ice-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .ice-chip { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.2s; }
+    .ice-chip:hover { border-color: var(--gold); }
+    .ice-chip.active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .warn { color: #ff8a65; font-size: 0.85rem; margin-bottom: 8px; }
+    .locked { opacity: 0.4; pointer-events: none; }
+    .pay-box.opt { cursor: pointer; display: block; }
+    .pay-box.opt:hover { border-color: var(--gold); }
+    .pay-box.opt input { accent-color: var(--gold); margin-right: 6px; }
+    .pay-box.opt.active { border-color: var(--gold); background: var(--bg-card-hover); }
+    .btn-wpp.disabled { opacity: 0.45; pointer-events: none; }
+    .catalog-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .catalog-block h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.1rem; }
+    .price-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .price-row:last-child { border-bottom: none; }
+    .price-row span:last-child { color: var(--gold); font-weight: 800; white-space: nowrap; }
+    .catalog-note { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 18px; text-align: center; }
+
+    .logo-slot { display: block; margin: 0 auto 14px; max-width: 180px; max-height: 180px; width: auto; height: auto; }
+    .cover-slot { max-width: 1180px; margin: 0 auto; padding: 16px 16px 0; }
+    .cover-slot img { display: block; width: 100%; max-height: 340px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+
+    .addr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 8px; }
+    .addr-grid label { margin-bottom: 4px; }
+    .addr-grid input { width: 100%; background: #0c0c0f; color: var(--text-main); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.9rem; }
+    .addr-grid input:focus { outline: none; border-color: var(--gold); }
+    .addr-wide { grid-column: 1 / -1; }
+    .fee-note { background: rgba(245,183,39,0.1); border: 1px dashed var(--gold); border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.92rem; text-align: center; }
+    .bairro-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bairro-chip { background: #0c0c0f; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- LOGO: troque "logo.png" pelo caminho da sua logo (fica centralizada no topo) -->
+    <img class="logo-slot" src="logo.png" alt="Logo Adega Irmãos Oliveira" onerror="this.style.display='none'" />
+    <div class="badge">2 doses de 50 ml + 300 ml de energético + gelo saborizado</div>
+    <h1>Adega Irmãos Oliveira</h1>
+    <p class="subtitle">DRINKS PRONTOS — É SÓ PEGAR E CURTIR!</p>
+    <p class="info-bar">
+      Rua Pouso Alegre, 65 — Jardim Paraíso, Guarulhos, SP<br />
+      Atendimento: Quinta a Domingo, das <strong>22h às 04h</strong>
+    </p>
+  </header>
+
+  <!-- CAPA: troque "capa.jpg" pelo caminho da imagem de capa (banner centralizado abaixo do cabeçalho) -->
+  <div class="cover-slot">
+    <img src="capa.jpg" alt="Capa Adega Irmãos Oliveira" onerror="this.parentElement.style.display='none'" />
+  </div>
+
+  <main class="container">
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-energy="VIBE">Vibe</button>
+      <button class="tab-btn" data-energy="BALY">Baly</button>
+      <button class="tab-btn" data-energy="TNT">TNT</button>
+      <button class="tab-btn" data-energy="MONSTER">Monster</button>
+      <button class="tab-btn" data-energy="RED BULL">Red Bull</button>
+      <button class="tab-btn" data-view="catalog">Catálogo Avulso &amp; Doses</button>
+      <button class="tab-btn" data-view="areas">Bairros Atendidos</button>
+    </div>
+
+    <div class="notice">
+      Quer montar o seu próprio combo? É só chamar a gente no
+      <a id="custom-combo-link" href="#" target="_blank" rel="noopener">WhatsApp</a>.
+    </div>
+
+    <section id="view-combos">
+      <div class="grid" id="combos-grid"></div>
+
+      <section class="checkout-panel" id="checkout-panel">
+        <h2>Finalizar Pedido do Combo Selecionado</h2>
+        <p class="selected-summary" id="selected-summary">Carregando combo...</p>
+
+        <h3 class="step-title">1. Escolha o sabor do gelo saborizado (obrigatório)</h3>
+        <div class="ice-grid" id="ice-grid"></div>
+        <p class="warn" id="ice-warn">Escolha 1 sabor de gelo para liberar o endereço de entrega.</p>
+
+        <div id="addr-area" class="locked">
+          <h3 class="step-title">2. Endereço completo de entrega (obrigatório)</h3>
+          <div class="addr-grid">
+            <div>
+              <label for="addr-cep">CEP *</label>
+              <input id="addr-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" />
+            </div>
+            <div>
+              <label for="addr-number">Número *</label>
+              <input id="addr-number" type="text" placeholder="Ex.: 65" autocomplete="off" />
+            </div>
+            <div class="addr-wide">
+              <label for="addr-street">Rua / Avenida *</label>
+              <input id="addr-street" type="text" placeholder="Nome da rua ou avenida" autocomplete="street-address" />
+            </div>
+            <div>
+              <label for="addr-district">Bairro *</label>
+              <input id="addr-district" type="text" placeholder="Seu bairro" autocomplete="off" />
+            </div>
+            <div>
+              <label for="addr-complement">Complemento / ponto de referência</label>
+              <input id="addr-complement" type="text" placeholder="Opcional" autocomplete="off" />
+            </div>
+          </div>
+          <p class="warn" id="addr-warn">Preencha CEP, rua, número e bairro para liberar as formas de pagamento.</p>
+        </div>
+
+        <div id="pay-area" class="locked">
+          <h3 class="step-title">3. Forma de pagamento</h3>
+          <div class="payment-options" id="payment-options">
+            <label class="pay-box opt">
+              <strong><input type="radio" name="pay" value="store"> Pagar diretamente na loja pelo WhatsApp</strong>
+              Combine o pagamento direto com a loja pelo WhatsApp.
+            </label>
+            <label class="pay-box opt">
+              <strong><input type="radio" name="pay" value="infinitepay"> Link InfinitePay</strong>
+              Pague online pelo link da InfinitePay.
+              <!-- SUBSTITUA '#' PELO SEU LINK REAL DA INFINITEPAY DE CADA COMBO (campo infinitePayUrl no script) -->
+              <div><a id="infinitepay-btn" class="infinitepay-link" href="#" target="_blank" rel="noopener" hidden>Pagar via InfinitePay</a></div>
+            </label>
+            <label class="pay-box opt">
+              <strong><input type="radio" name="pay" value="debito"> Débito</strong>
+              Pagamento direto com o motoboy na entrega.
+            </label>
+            <label class="pay-box opt">
+              <strong><input type="radio" name="pay" value="credito"> Crédito</strong>
+              Pagamento direto com o motoboy na entrega.
+            </label>
+            <label class="pay-box opt">
+              <strong><input type="radio" name="pay" value="dinheiro"> Dinheiro</strong>
+              Pagamento direto com o motoboy na entrega (informe se precisar de troco).
+            </label>
+          </div>
+
+          <label for="wpp-message">Mensagem pré-definida para o WhatsApp (você pode editar antes de enviar):</label>
+          <textarea id="wpp-message"></textarea>
+
+          <a id="wpp-buy-btn" class="btn-wpp disabled" href="#" target="_blank" rel="noopener" aria-disabled="true">
+            <span>Compre Aqui no WhatsApp</span>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-areas" hidden>
+      <div class="fee-note"><strong>Até 5 km do nosso endereço, a taxa de entrega é fixa: R$ 6,50.</strong></div>
+      <div class="catalog-block">
+        <h3>Bairros atendidos no raio de 5 km</h3>
+        <!-- EDITE a lista de bairros no script (const bairrosData) -->
+        <div class="bairro-list" id="areas-content"></div>
+      </div>
+      <p class="catalog-note">Não encontrou o seu bairro? Chame no WhatsApp e confirmamos a entrega.</p>
+    </section>
+
+    <section id="view-catalog" hidden>
+      <p class="catalog-note">Valores avulsos, item por item e dose por dose. Para pedir, chame no WhatsApp.</p>
+      <div id="catalog-content"></div>
+      <div style="text-align:center;margin-top:8px;">
+        <a id="catalog-wpp-btn" class="btn-wpp" href="#" target="_blank" rel="noopener"><span>Pedir item avulso no WhatsApp</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Adega Irmãos Oliveira</strong> — Rua Pouso Alegre, nº 65, Jardim Paraíso, Guarulhos, São Paulo</p>
+    <p>Horário de atendimento: Quinta a domingo, das 22h às 04h</p>
+    <p>Pagamentos: Pagar na loja pelo WhatsApp | Link InfinitePay | Débito, Crédito ou Dinheiro direto com o motoboy</p>
+
+    <!-- SUBSTITUA '#' PELOS LINKS REAIS DAS REDES SOCIAIS -->
+    <div class="social-links" aria-label="Redes sociais">
+      <a href="#" target="_blank" rel="noopener" title="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        Instagram
+      </a>
+      <a href="#" target="_blank" rel="noopener" title="TikTok">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        TikTok
+      </a>
+      <a href="https://www.facebook.com/share/1EBL7UHN3T/" target="_blank" rel="noopener" title="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+        Facebook
+      </a>
+      <a href="https://wa.me/5531985854150" target="_blank" rel="noopener" title="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.19-1.59-1.19-3.03 0-1.44.75-2.15 1.02-2.44.27-.29.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.08.15.12.32.02.52-.1.2-.15.32-.29.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "5531985854150";
+    const COMBO_DESC = "2 doses de 50 ml + 300 ml de energético + gelo saborizado";
+    const ICE_PRICE = 6.00;
+    const MARKUP = 1.25; // +25% sobre o preço de referência (itens de mercado)
+    const ICE_FLAVORS = ["Água de coco", "Morango", "Maçã verde", "Maracujá", "Melancia", "Limão", "Laranja", "Uva verde", "Abacaxi"];
+    const PAY_LABELS = {
+      store: "Pagar diretamente na loja pelo WhatsApp",
+      infinitepay: "Link InfinitePay",
+      debito: "Débito (direto com o motoboy)",
+      credito: "Crédito (direto com o motoboy)",
+      dinheiro: "Dinheiro (direto com o motoboy)"
+    };
+
+    // SUBSTITUA '#' PELO LINK REAL DA INFINITEPAY DE CADA COMBO
+    const c = (name, price) => ({ name, desc: COMBO_DESC, price, infinitePayUrl: "#" });
+    const combosData = {
+      "VIBE": [
+        c("Canelinha c/ Vibe Garrafa", 12.50), c("Gin Eternity c/ Vibe Garrafa", 14.00),
+        c("Gin Melancia c/ Vibe Garrafa", 14.50), c("Vodka Melancia c/ Vibe Garrafa", 15.00),
+        c("Askov Blueberry c/ Vibe Garrafa", 15.50), c("Orloff c/ Vibe Garrafa", 16.00),
+        c("Cavalinho c/ Vibe Garrafa", 16.50), c("Gin Eternity c/ Vibe Lata", 19.50),
+        c("Cavalinho c/ Vibe Lata", 21.90), c("Smirnoff c/ Vibe Lata", 23.50),
+        c("Red Label c/ Vibe Lata", 24.50)
+      ],
+      "BALY": [
+        c("Gin Eternity c/ Baly Garrafa", 16.50), c("Vodka Melancia c/ Baly Garrafa", 17.50),
+        c("Cavalinho c/ Baly Garrafa", 19.90), c("Gin Melancia c/ Baly Lata", 22.50),
+        c("Orloff c/ Baly Lata", 23.50), c("Red Label c/ Baly Lata", 25.50),
+        c("Jack Daniel's c/ Baly Lata", 29.90)
+      ],
+      "TNT": [
+        c("Gin Melancia c/ TNT Açaí", 25.90), c("Smirnoff c/ TNT Focus Zero", 27.90),
+        c("Jim Beam c/ TNT Açaí", 28.50), c("Jack Daniel's c/ TNT Focus Zero", 33.90)
+      ],
+      "MONSTER": [
+        c("Cavalinho c/ Monster", 27.90), c("Red Label c/ Monster", 30.50),
+        c("Jack Daniel's c/ Monster", 35.50), c("Bombay c/ Monster", 43.50)
+      ],
+      "RED BULL": [
+        c("Gin Eternity c/ Red Bull Zero", 23.90), c("Vodka Melancia c/ Red Bull", 25.90),
+        c("Red Label c/ Red Bull", 28.90), c("Jack Daniel's c/ Red Bull", 32.90)
+      ]
+    };
+
+    // Valor por dose, derivado dos preços dos combos (ajuste livremente)
+    const dosesData = {
+      "Whiskies": [["White Horse", 7], ["Johnnie Walker Red Label", 8], ["Jim Beam Bourbon", 7], ["Ballantine's Finest", 8], ["Black & White", 8], ["Chivas Regal 12 anos", 9.5], ["Old Parr 12 anos", 9.5], ["Jack Daniel's", 9.5], ["Johnnie Walker Black Label", 11], ["Johnnie Walker Double Black", 13.5]],
+      "Licores": [["Licor 43", 13]],
+      "Gins": [["Gin Eternity (todos os sabores)", 5.5], ["Gin Rocks (Limão, Morango, Pêssego e Maçã Verde)", 5.5], ["Gin Epic Melancia", 6], ["Gin Beefeater Blackberry", 8.5], ["Gin Bombay Sapphire", 13.5]],
+      "Vodkas": [["Vodka Askov Melancia", 6], ["Vodka Askov Blueberry", 6.5], ["Vodka Orloff", 6.5], ["Vodka Smirnoff", 7.5]],
+      "Coquetéis": [["Canelinha da Roça", 5], ["Coquetel Askov (Frutas Vermelhas, Maracujá e Pêssego)", 6]],
+      "Cachaças": [["Pirassununga 51", 5], ["Velho Barreiro", 5], ["Kariri Ouro", 5.5], ["Ypióca Ouro", 6], ["Seleta Ouro", 7.5]]
+    };
+
+    // Preço de referência (o site exibe referência +25%). Item com 3 valores = faixa [nome, mínimo, máximo]
+    const avulsoData = {
+      "Red Bull": [["Red Bull Lata Pequena (sabores)", 9.49], ["Red Bull Sugarfree/Zero Lata Pequena (oferta)", 7.99], ["Red Bull Lata Média", 16.69], ["Red Bull Lata Grande (normal, Zero e Tropical)", 17.69], ["Red Bull Pack com 4 Latas Pequenas", 47.89], ["Red Bull Pack com 4 Latas Médias", 75.19]],
+      "Energéticos": [["Monster", 9.99], ["TNT Açaí com Guaraná", 8.99], ["TNT Focus Zero", 10.39], ["Vibe Lata", 5.99], ["Vibe Zero Lata", 6.79], ["Baly Lata", 6.79], ["Vibe Garrafa", 9.99], ["Baly Garrafa", 11.99]],
+      "Whisky e Licores (garrafa)": [["White Horse", 59.99], ["Johnnie Walker Red Label", 79.99], ["Jim Beam Bourbon", 79.99], ["Ballantine's Finest", 81.89], ["Black & White", 89.49], ["Chivas Regal 12 anos", 119.99], ["Jack Daniel's (Black, Apple e Fire)", 119.99], ["Old Parr 12 anos", 125.19], ["Licor 43", 149.99], ["Johnnie Walker Black Label", 159.99], ["Johnnie Walker Double Black", 229.19]],
+      "Gin, Vodka e Coquetéis (garrafa)": [["Gin Eternity (maioria dos sabores)", 23.99], ["Gin Eternity Royale (Vanilla/Dark Berry)", 25.09], ["Gin Epic Watermelon", 24.69], ["Gin Rocks Green Apple", 29.99], ["Gin Rocks (Limão, Morango, Pêssego)", 24.69, 29.99], ["Gin Bombay Sapphire", 99.99], ["Gin Beefeater Blackberry", 102.89], ["Vodka Orloff", 29.25], ["Vodka Smirnoff", 39.90], ["Vodka Askov Melancia", 25.09], ["Vodka Askov Blueberry", 27.39], ["Coquetel Askov (Frutas Vermelhas, Maracujá, Pêssego)", 27.39], ["Smirnoff Ice", 5.99], ["Coquetel Canelinha da Roça", 16.99], ["Pitu Lata (Banana)", 8.69], ["Mista Jack Daniel's Lata", 11.59]],
+      "Cachaças (garrafa)": [["Pirassununga 51", 13.99], ["Velho Barreiro", 16.09], ["Kariri Ouro", 18.99], ["Ypióca Ouro", 30.65], ["São Francisco", 37.79], ["Seleta Ouro", 49.99]],
+      "Outros": [["Amstel Zero Álcool", 4.19], ["Cerveja Pilsen Lata", 6.09], ["Skol Beats Senses", 8.99], ["Espumante Aurora Rosé sem Álcool", 33.99], ["Espumante Aurora Brut", 32.59], ["Engov After", 7.09], ["Copo Descartável (pacote com 50)", 15.99]]
+    };
+
+    let selectedEnergy = "VIBE";
+    let selectedCombo = combosData["VIBE"][0];
+    let selectedIce = null;
+    let selectedPay = null;
+
+    const $ = (id) => document.getElementById(id);
+    const gridEl = $("combos-grid"), summaryEl = $("selected-summary"), msgEl = $("wpp-message");
+    const wppBtnEl = $("wpp-buy-btn"), infiniteBtnEl = $("infinitepay-btn");
+    const iceGridEl = $("ice-grid"), iceWarnEl = $("ice-warn"), payAreaEl = $("pay-area");
+
+    const formatBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const wppUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    const addrEls = { cep: $("addr-cep"), number: $("addr-number"), street: $("addr-street"), district: $("addr-district"), complement: $("addr-complement") };
+    const addrAreaEl = $("addr-area"), addrWarnEl = $("addr-warn");
+    const DELIVERY_FEE = 6.50; // taxa fixa até 5 km
+
+    // Bairros próximos (referência) — ajuste conforme o seu raio real de 5 km
+    const bairrosData = ["Jardim Paraíso", "Taboão", "Picanço", "Recreio São Jorge", "Cocaia", "Vila Rio de Janeiro", "Jardim Primavera", "Parque Continental I", "Parque Continental II", "Jardim Adriana", "Jardim Marilena", "Vila Galvão", "Vila Operária", "Jardim São Geraldo", "Jardim Ipanema", "Jardim dos Eucaliptos", "Jardim Santa Vicência", "Jardim Cabuçu"];
+
+    const cepDigits = () => addrEls.cep.value.replace(/\D/g, "");
+    const addressValid = () => cepDigits().length === 8 && addrEls.street.value.trim() && addrEls.number.value.trim() && addrEls.district.value.trim();
+
+    function addressText() {
+      if (!addressValid()) return "[preencha o endereço completo]";
+      const comp = addrEls.complement.value.trim();
+      const cep = cepDigits().replace(/(\d{5})(\d{3})/, "$1-$2");
+      return `${addrEls.street.value.trim()}, ${addrEls.number.value.trim()}${comp ? " (" + comp + ")" : ""} — ${addrEls.district.value.trim()} — CEP ${cep}`;
+    }
+
+    function buildMessage() {
+      const pay = selectedPay ? PAY_LABELS[selectedPay] : "[escolha a forma de pagamento]";
+      return `Olá Adega Irmãos Oliveira! Quero pedir o combo: ${selectedCombo.name} (${formatBRL(selectedCombo.price)}).\n` +
+        `Sabor do gelo saborizado: ${selectedIce || "[escolha o sabor]"}.\n` +
+        `Endereço de entrega: ${addressText()}\n` +
+        `Forma de pagamento: ${pay}.`;
+    }
+
+    function refreshCheckout(rewriteMessage) {
+      const iceTxt = selectedIce ? ` • Gelo: <strong>${selectedIce}</strong>` : "";
+      summaryEl.innerHTML = `<strong>Selecionado (${selectedEnergy}):</strong> ${selectedCombo.name} — <strong>${formatBRL(selectedCombo.price)}</strong>${iceTxt}`;
+
+      const iceOk = !!selectedIce;
+      const addrOk = iceOk && !!addressValid();
+      addrAreaEl.classList.toggle("locked", !iceOk);
+      iceWarnEl.hidden = iceOk;
+      addrWarnEl.hidden = addrOk;
+      Object.values(addrEls).forEach((el) => { el.disabled = !iceOk; });
+
+      payAreaEl.classList.toggle("locked", !addrOk);
+      document.querySelectorAll('input[name="pay"]').forEach((r) => { r.disabled = !addrOk; });
+      document.querySelectorAll(".pay-box.opt").forEach((box) => {
+        box.classList.toggle("active", box.querySelector("input").checked);
+      });
+
+      const hasLink = selectedCombo.infinitePayUrl && selectedCombo.infinitePayUrl !== "#";
+      infiniteBtnEl.hidden = selectedPay !== "infinitepay";
+      infiniteBtnEl.href = hasLink ? selectedCombo.infinitePayUrl : "#";
+      infiniteBtnEl.textContent = hasLink ? "Pagar via InfinitePay" : "Link InfinitePay (peça pelo WhatsApp)";
+
+      if (rewriteMessage) msgEl.value = buildMessage();
+      const ready = addrOk && !!selectedPay;
+      wppBtnEl.classList.toggle("disabled", !ready);
+      wppBtnEl.setAttribute("aria-disabled", String(!ready));
+      wppBtnEl.href = ready ? wppUrl(msgEl.value) : "#";
+    }
+
+    function renderIce() {
+      iceGridEl.innerHTML = "";
+      ICE_FLAVORS.forEach((f) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ice-chip" + (selectedIce === f ? " active" : "");
+        b.textContent = f;
+        b.addEventListener("click", () => { selectedIce = f; renderIce(); refreshCheckout(true); });
+        iceGridEl.appendChild(b);
+      });
+    }
+
+    function selectCombo(energy, combo) {
+      selectedEnergy = energy;
+      selectedCombo = combo;
+      selectedIce = null;
+      selectedPay = null;
+      document.querySelectorAll('input[name="pay"]').forEach((r) => { r.checked = false; });
+      renderIce();
+      refreshCheckout(true);
+    }
+
+    function renderGrid(energy) {
+      gridEl.innerHTML = "";
+      combosData[energy].forEach((combo) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <span class="card-energy">${energy}</span>
+            <h3 class="card-title">${combo.name}</h3>
+            <p class="card-desc">${combo.desc}</p>
+          </div>
+          <div>
+            <div class="card-price">${formatBRL(combo.price)}</div>
+            <button class="btn-select" type="button">Selecionar e Comprar</button>
+          </div>
+        `;
+        card.querySelector(".btn-select").addEventListener("click", () => {
+          selectCombo(energy, combo);
+          $("checkout-panel").scrollIntoView({ behavior: "smooth" });
+        });
+        gridEl.appendChild(card);
+      });
+    }
+
+    function block(title, rows, note) {
+      return `<div class="catalog-block"><h3>${title}</h3>` +
+        (note ? `<p class="card-desc">${note}</p>` : "") +
+        rows.map(([n, p, q]) => `<div class="price-row"><span>${n}</span><span>${q ? formatBRL(p) + " a " + formatBRL(q) : formatBRL(p)}</span></div>`).join("") +
+        `</div>`;
+    }
+
+    function renderCatalog() {
+      const up = (v) => Math.round(v * MARKUP * 100) / 100;
+      const withMarkup = (arr) => arr.map(([n, ...vals]) => [n, ...vals.map(up)]);
+      let html = "";
+      Object.entries(dosesData).forEach(([cat, rows]) => { html += block(`${cat} — valor por dose`, rows); });
+      html += block("Gelo saborizado avulso", ICE_FLAVORS.map((f) => [f, ICE_PRICE]), "R$ 6,00 cada sabor.");
+      Object.entries(avulsoData).forEach(([cat, rows]) => { html += block(cat, withMarkup(rows)); });
+      $("catalog-content").innerHTML = html;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const view = btn.dataset.view;
+        $("view-combos").hidden = !!view;
+        $("view-catalog").hidden = view !== "catalog";
+        $("view-areas").hidden = view !== "areas";
+        if (!view) {
+          renderGrid(btn.dataset.energy);
+          selectCombo(btn.dataset.energy, combosData[btn.dataset.energy][0]);
+        }
+      });
+    });
+
+    Object.values(addrEls).forEach((el) => el.addEventListener("input", () => refreshCheckout(true)));
+    addrEls.cep.addEventListener("input", () => {
+      const d = cepDigits().slice(0, 8);
+      addrEls.cep.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+    });
+    $("areas-content").innerHTML = bairrosData.map((n) => `<span class="bairro-chip">${n}</span>`).join("");
+
+    document.querySelectorAll('input[name="pay"]').forEach((r) => {
+      r.addEventListener("change", () => { selectedPay = r.value; refreshCheckout(true); });
+    });
+    msgEl.addEventListener("input", () => refreshCheckout(false));
+
+    $("custom-combo-link").href = wppUrl("Olá Adega Irmãos Oliveira! Quero montar meu próprio combo.");
+    $("catalog-wpp-btn").href = wppUrl("Olá Adega Irmãos Oliveira! Quero pedir itens avulsos do catálogo: ");
+
+    renderCatalog();
+    renderGrid("VIBE");
+    selectCombo("VIBE", combosData["VIBE"][0]);
+  </script>
+</body>
+</html>
