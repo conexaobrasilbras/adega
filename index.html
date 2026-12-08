@@ -364,6 +364,20 @@
     .hero.no-cover .hero-fallback { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
     .info-strip { text-align: center; padding: 18px 16px 6px; }
     .info-strip .info-bar { margin-top: 10px; color: var(--text-main); font-weight: 600; }
+
+    .card-img { margin: -18px -18px 12px; aspect-ratio: 4 / 3; background: #0c0c0f; border-radius: 12px 12px 0 0; overflow: hidden; }
+    .card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .row-name { display: flex; align-items: center; gap: 10px; }
+    .row-img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; background: #0c0c0f; flex: 0 0 auto; }
+
+    .tab-btn.tab-promo { background: linear-gradient(135deg, #ff3d00, #ff9100); color: #fff; font-weight: 800; border: 2px solid #ffd54f; box-shadow: 0 0 14px rgba(255,109,0,0.75); text-transform: uppercase; letter-spacing: 0.4px; animation: promoPulse 1.8s ease-in-out infinite; }
+    .tab-btn.tab-promo:hover, .tab-btn.tab-promo.active { background: linear-gradient(135deg, #ff5722, #ffb300); color: #111; box-shadow: 0 0 22px rgba(255,145,0,0.95); }
+    @keyframes promoPulse { 0%, 100% { box-shadow: 0 0 10px rgba(255,109,0,0.6); } 50% { box-shadow: 0 0 22px rgba(255,160,0,0.95); } }
+    .promo-note { background: rgba(255,109,0,0.12); border: 1px solid #ff9100; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.9rem; text-align: center; cursor: pointer; }
+    .promo-note strong { color: #ffb300; }
+    .promo-warning { background: rgba(255,61,0,0.12); border: 2px solid #ff6d00; border-left-width: 8px; border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; }
+    .promo-warning h3 { color: #ffb300; font-size: 1.1rem; margin-bottom: 8px; text-transform: uppercase; }
+    .promo-warning p { font-size: 0.95rem; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -401,6 +415,7 @@
 
   <main class="container">
     <div class="tabs" id="tabs">
+      <button class="tab-btn tab-promo" data-view="promo">Promoções do Só por Hoje</button>
       <button class="tab-btn active" data-energy="VIBE">Vibe</button>
       <button class="tab-btn" data-energy="BALY">Baly</button>
       <button class="tab-btn" data-energy="TNT">TNT</button>
@@ -410,12 +425,18 @@
       <button class="tab-btn" data-view="areas">Bairros Atendidos</button>
     </div>
 
+    <div class="promo-note" id="promo-note"><strong>Promoções do Só por Hoje:</strong> aba exclusiva da promoção do dia, que pode valer fora dos dias e horários normais (quinta a domingo, 22h às 04h). Toque para ver.</div>
+
     <div class="notice">
       Quer montar o seu próprio combo? É só chamar a gente no
       <a id="custom-combo-link" href="#" target="_blank" rel="noopener">WhatsApp</a>.
     </div>
 
     <section id="view-combos">
+      <div class="promo-warning" id="promo-warning" hidden>
+        <h3>Atenção: promoção exclusiva do dia</h3>
+        <p>Esta aba é exclusiva da <strong>promoção do dia (“Só por Hoje”)</strong>, válida <strong>fora dos dias e horários normais de funcionamento</strong> da adega. O atendimento normal é de <strong>quinta a domingo, das 22h às 04h</strong>, na Rua Pouso Alegre, 65 — Jardim Paraíso, Guarulhos, SP.</p>
+      </div>
       <div class="grid" id="combos-grid"></div>
 
       <section class="checkout-panel" id="checkout-panel">
@@ -553,18 +574,18 @@
     const c = (name, price) => ({ name, desc: COMBO_DESC, price, infinitePayUrl: "#" });
     const combosData = {
       "VIBE": [
-        c("Canelinha c/ Vibe Garrafa", 12.50), c("Gin Eternity c/ Vibe Garrafa", 14.00),
-        c("Gin Melancia c/ Vibe Garrafa", 14.50), c("Vodka Melancia c/ Vibe Garrafa", 15.00),
-        c("Askov Blueberry c/ Vibe Garrafa", 15.50), c("Orloff c/ Vibe Garrafa", 16.00),
-        c("Cavalinho c/ Vibe Garrafa", 16.50), c("Gin Eternity c/ Vibe Lata", 19.50),
-        c("Cavalinho c/ Vibe Lata", 21.90), c("Smirnoff c/ Vibe Lata", 23.50),
-        c("Red Label c/ Vibe Lata", 24.50)
+        c("Canelinha c/ Vibe Grande", 12.50), c("Gin Eternity c/ Vibe Grande", 14.00),
+        c("Gin Melancia c/ Vibe Grande", 14.50), c("Vodka Melancia c/ Vibe Grande", 15.00),
+        c("Askov Blueberry c/ Vibe Grande", 15.50), c("Orloff c/ Vibe Grande", 16.00),
+        c("Cavalinho c/ Vibe Grande", 16.50), c("Gin Eternity c/ Vibe Pequeno", 19.50),
+        c("Cavalinho c/ Vibe Pequeno", 21.90), c("Smirnoff c/ Vibe Pequeno", 23.50),
+        c("Red Label c/ Vibe Pequeno", 24.50)
       ],
       "BALY": [
-        c("Gin Eternity c/ Baly Garrafa", 16.50), c("Vodka Melancia c/ Baly Garrafa", 17.50),
-        c("Cavalinho c/ Baly Garrafa", 19.90), c("Gin Melancia c/ Baly Lata", 22.50),
-        c("Orloff c/ Baly Lata", 23.50), c("Red Label c/ Baly Lata", 25.50),
-        c("Jack Daniel's c/ Baly Lata", 29.90)
+        c("Gin Eternity c/ Baly Grande", 16.50), c("Vodka Melancia c/ Baly Grande", 17.50),
+        c("Cavalinho c/ Baly Grande", 19.90), c("Gin Melancia c/ Baly Pequeno", 22.50),
+        c("Orloff c/ Baly Pequeno", 23.50), c("Red Label c/ Baly Pequeno", 25.50),
+        c("Jack Daniel's c/ Baly Pequeno", 29.90)
       ],
       "TNT": [
         c("Gin Melancia c/ TNT Açaí", 25.90), c("Smirnoff c/ TNT Focus Zero", 27.90),
@@ -574,6 +595,8 @@
         c("Cavalinho c/ Monster", 27.90), c("Red Label c/ Monster", 30.50),
         c("Jack Daniel's c/ Monster", 35.50), c("Bombay c/ Monster", 43.50)
       ],
+      // PROMOÇÃO DO DIA: defina o preço em "price" (número, ex.: 29.90). Com null, o valor é confirmado pelo WhatsApp.
+      "SÓ POR HOJE": [c("Gin Tanqueray + Gelo Saborizado", null)],
       "RED BULL": [
         c("Gin Eternity c/ Red Bull Zero", 23.90), c("Vodka Melancia c/ Red Bull", 25.90),
         c("Red Label c/ Red Bull", 28.90), c("Jack Daniel's c/ Red Bull", 32.90)
@@ -592,12 +615,26 @@
 
     // Preço de referência (o site exibe referência +25%). Item com 3 valores = faixa [nome, mínimo, máximo]
     const avulsoData = {
-      "Red Bull": [["Red Bull Lata Pequena (sabores)", 9.49], ["Red Bull Sugarfree/Zero Lata Pequena (oferta)", 7.99], ["Red Bull Lata Média", 16.69], ["Red Bull Lata Grande (normal, Zero e Tropical)", 17.69], ["Red Bull Pack com 4 Latas Pequenas", 47.89], ["Red Bull Pack com 4 Latas Médias", 75.19]],
-      "Energéticos": [["Monster", 9.99], ["TNT Açaí com Guaraná", 8.99], ["TNT Focus Zero", 10.39], ["Vibe Lata", 5.99], ["Vibe Zero Lata", 6.79], ["Baly Lata", 6.79], ["Vibe Garrafa", 9.99], ["Baly Garrafa", 11.99]],
-      "Whisky e Licores (garrafa)": [["White Horse", 59.99], ["Johnnie Walker Red Label", 79.99], ["Jim Beam Bourbon", 79.99], ["Ballantine's Finest", 81.89], ["Black & White", 89.49], ["Chivas Regal 12 anos", 119.99], ["Jack Daniel's (Black, Apple e Fire)", 119.99], ["Old Parr 12 anos", 125.19], ["Licor 43", 149.99], ["Johnnie Walker Black Label", 159.99], ["Johnnie Walker Double Black", 229.19]],
-      "Gin, Vodka e Coquetéis (garrafa)": [["Gin Eternity (maioria dos sabores)", 23.99], ["Gin Eternity Royale (Vanilla/Dark Berry)", 25.09], ["Gin Epic Watermelon", 24.69], ["Gin Rocks Green Apple", 29.99], ["Gin Rocks (Limão, Morango, Pêssego)", 24.69, 29.99], ["Gin Bombay Sapphire", 99.99], ["Gin Beefeater Blackberry", 102.89], ["Vodka Orloff", 29.25], ["Vodka Smirnoff", 39.90], ["Vodka Askov Melancia", 25.09], ["Vodka Askov Blueberry", 27.39], ["Coquetel Askov (Frutas Vermelhas, Maracujá, Pêssego)", 27.39], ["Smirnoff Ice", 5.99], ["Coquetel Canelinha da Roça", 16.99], ["Pitu Lata (Banana)", 8.69], ["Mista Jack Daniel's Lata", 11.59]],
-      "Cachaças (garrafa)": [["Pirassununga 51", 13.99], ["Velho Barreiro", 16.09], ["Kariri Ouro", 18.99], ["Ypióca Ouro", 30.65], ["São Francisco", 37.79], ["Seleta Ouro", 49.99]],
-      "Outros": [["Amstel Zero Álcool", 4.19], ["Cerveja Pilsen Lata", 6.09], ["Skol Beats Senses", 8.99], ["Espumante Aurora Rosé sem Álcool", 33.99], ["Espumante Aurora Brut", 32.59], ["Engov After", 7.09], ["Copo Descartável (pacote com 50)", 15.99]]
+      "Red Bull": [["Red Bull Pequeno (sabores)", 9.49], ["Red Bull Sugarfree/Zero Pequeno (oferta)", 7.99], ["Red Bull Médio", 16.69], ["Red Bull Grande (normal, Zero e Tropical)", 17.69], ["Red Bull Pack com 4 Pequenos", 47.89], ["Red Bull Pack com 4 Médios", 75.19]],
+      "Energéticos": [["Monster", 9.99], ["TNT Açaí com Guaraná", 8.99], ["TNT Focus Zero", 10.39], ["Vibe Pequeno", 5.99], ["Vibe Zero", 6.79], ["Baly Pequeno", 6.79], ["Vibe Grande", 9.99], ["Baly Grande", 11.99]],
+      "Whisky e Licores": [["White Horse", 59.99], ["Johnnie Walker Red Label", 79.99], ["Jim Beam Bourbon", 79.99], ["Ballantine's Finest", 81.89], ["Black & White", 89.49], ["Chivas Regal 12 anos", 119.99], ["Jack Daniel's (Black, Apple e Fire)", 119.99], ["Old Parr 12 anos", 125.19], ["Licor 43", 149.99], ["Johnnie Walker Black Label", 159.99], ["Johnnie Walker Double Black", 229.19]],
+      "Gin, Vodka e Coquetéis": [["Gin Eternity (maioria dos sabores)", 23.99], ["Gin Eternity Royale (Vanilla/Dark Berry)", 25.09], ["Gin Epic Watermelon", 24.69], ["Gin Rocks Green Apple", 29.99], ["Gin Rocks (Limão, Morango, Pêssego)", 24.69, 29.99], ["Gin Bombay Sapphire", 99.99], ["Gin Beefeater Blackberry", 102.89], ["Vodka Orloff", 29.25], ["Vodka Smirnoff", 39.90], ["Vodka Askov Melancia", 25.09], ["Vodka Askov Blueberry", 27.39], ["Coquetel Askov (Frutas Vermelhas, Maracujá, Pêssego)", 27.39], ["Smirnoff Ice", 5.99], ["Coquetel Canelinha da Roça", 16.99], ["Pitu (Banana)", 8.69], ["Mista Jack Daniel's", 11.59]],
+      "Cachaças": [["Pirassununga 51", 13.99], ["Velho Barreiro", 16.09], ["Kariri Ouro", 18.99], ["Ypióca Ouro", 30.65], ["São Francisco", 37.79], ["Seleta Ouro", 49.99]],
+      "Outros": [["Amstel Zero Álcool", 4.19], ["Cerveja Pilsen", 6.09], ["Skol Beats Senses", 8.99], ["Espumante Aurora Rosé sem Álcool", 33.99], ["Espumante Aurora Brut", 32.59], ["Engov After", 7.09], ["Copo Descartável (pacote com 50)", 15.99]]
+    };
+
+    // ---- Imagens dos produtos: pasta "imagens/", nome = nome do produto sem acento, minúsculo, com hífens (ver lista-de-imagens.md) ----
+    const IMG_EXTS = ["jpg", "png", "webp", "jpeg"];
+    const slug = (t) => t.replace(/\(.*?\)/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/['’]/g, "").replace(/&/g, " e ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    function imgFallback(img) {
+      const i = Number(img.dataset.i || 0) + 1;
+      if (i < IMG_EXTS.length) { img.dataset.i = i; img.src = `imagens/${img.dataset.s}.${IMG_EXTS[i]}`; }
+      else { (img.dataset.hide === "parent" ? img.parentElement : img).style.display = "none"; }
+    }
+    const imgTag = (name, cls, hide, prefix = "") => {
+      const sl = prefix + slug(name);
+      return `<img class="${cls}" src="imagens/${sl}.jpg" data-s="${sl}" data-hide="${hide}" alt="${name}" loading="lazy" onerror="imgFallback(this)">`;
     };
 
     let selectedEnergy = "VIBE";
@@ -611,6 +648,7 @@
     const iceGridEl = $("ice-grid"), iceWarnEl = $("ice-warn"), payAreaEl = $("pay-area");
 
     const formatBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const priceTxt = (v) => (v == null ? "Valor do dia a confirmar no WhatsApp" : formatBRL(v));
     const wppUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
     const addrEls = { cep: $("addr-cep"), number: $("addr-number"), street: $("addr-street"), district: $("addr-district"), complement: $("addr-complement") };
@@ -632,7 +670,7 @@
 
     function buildMessage() {
       const pay = selectedPay ? PAY_LABELS[selectedPay] : "[escolha a forma de pagamento]";
-      return `Olá Adega Irmãos Oliveira! Quero pedir o combo: ${selectedCombo.name} (${formatBRL(selectedCombo.price)}).\n` +
+      return `Olá Adega Irmãos Oliveira! Quero pedir o combo: ${selectedCombo.name} (${selectedCombo.price == null ? "valor do dia a confirmar" : formatBRL(selectedCombo.price)}).\n` +
         `Sabor do gelo saborizado: ${selectedIce || "[escolha o sabor]"}.\n` +
         `Endereço de entrega: ${addressText()}\n` +
         `Forma de pagamento: ${pay}.`;
@@ -640,7 +678,7 @@
 
     function refreshCheckout(rewriteMessage) {
       const iceTxt = selectedIce ? ` • Gelo: <strong>${selectedIce}</strong>` : "";
-      summaryEl.innerHTML = `<strong>Selecionado (${selectedEnergy}):</strong> ${selectedCombo.name} — <strong>${formatBRL(selectedCombo.price)}</strong>${iceTxt}`;
+      summaryEl.innerHTML = `<strong>Selecionado (${selectedEnergy}):</strong> ${selectedCombo.name} — <strong>${priceTxt(selectedCombo.price)}</strong>${iceTxt}`;
 
       const iceOk = !!selectedIce;
       const addrOk = iceOk && !!addressValid();
@@ -696,12 +734,13 @@
         card.className = "card";
         card.innerHTML = `
           <div>
+            <div class="card-img">${imgTag(combo.name, "", "parent")}</div>
             <span class="card-energy">${energy}</span>
             <h3 class="card-title">${combo.name}</h3>
             <p class="card-desc">${combo.desc}</p>
           </div>
           <div>
-            <div class="card-price">${formatBRL(combo.price)}</div>
+            <div class="card-price">${priceTxt(combo.price)}</div>
             <button class="btn-select" type="button">Selecionar e Comprar</button>
           </div>
         `;
@@ -713,10 +752,10 @@
       });
     }
 
-    function block(title, rows, note) {
+    function block(title, rows, note, prefix = "") {
       return `<div class="catalog-block"><h3>${title}</h3>` +
         (note ? `<p class="card-desc">${note}</p>` : "") +
-        rows.map(([n, p, q]) => `<div class="price-row"><span>${n}</span><span>${q ? formatBRL(p) + " a " + formatBRL(q) : formatBRL(p)}</span></div>`).join("") +
+        rows.map(([n, p, q]) => `<div class="price-row"><span class="row-name">${imgTag(n, "row-img", "self", prefix)}${n}</span><span>${q ? formatBRL(p) + " a " + formatBRL(q) : formatBRL(p)}</span></div>`).join("") +
         `</div>`;
     }
 
@@ -725,7 +764,7 @@
       const withMarkup = (arr) => arr.map(([n, ...vals]) => [n, ...vals.map(up)]);
       let html = "";
       Object.entries(dosesData).forEach(([cat, rows]) => { html += block(`${cat} — valor por dose`, rows); });
-      html += block("Gelo saborizado avulso", ICE_FLAVORS.map((f) => [f, ICE_PRICE]), "R$ 6,00 cada sabor.");
+      html += block("Gelo saborizado avulso", ICE_FLAVORS.map((f) => [f, ICE_PRICE]), "R$ 6,00 cada sabor.", "gelo-");
       Object.entries(avulsoData).forEach(([cat, rows]) => { html += block(cat, withMarkup(rows)); });
       $("catalog-content").innerHTML = html;
     }
@@ -735,15 +774,20 @@
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const view = btn.dataset.view;
-        $("view-combos").hidden = !!view;
+        const isCombo = !view || view === "promo";
+        $("view-combos").hidden = !isCombo;
         $("view-catalog").hidden = view !== "catalog";
         $("view-areas").hidden = view !== "areas";
-        if (!view) {
-          renderGrid(btn.dataset.energy);
-          selectCombo(btn.dataset.energy, combosData[btn.dataset.energy][0]);
+        $("promo-warning").hidden = view !== "promo";
+        if (isCombo) {
+          const en = view === "promo" ? "SÓ POR HOJE" : btn.dataset.energy;
+          renderGrid(en);
+          selectCombo(en, combosData[en][0]);
         }
       });
     });
+
+    $("promo-note").addEventListener("click", () => document.querySelector('[data-view="promo"]').click());
 
     Object.values(addrEls).forEach((el) => el.addEventListener("input", () => refreshCheckout(true)));
     addrEls.cep.addEventListener("input", () => {
