@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Só Por Hoje — Promoção Neon | Adega Irmãos Oliveira</title>
+  <title>Reserva Antecipada — Fim de Semana | Adega Irmãos Oliveira</title>
   <style>
     :root {
       --bg-main: #07070c;
@@ -110,6 +110,25 @@
 
     .info-bar strong {
       color: var(--neon-gold);
+    }
+
+    .wpp-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #07140b;
+      box-shadow: 0 0 12px rgba(37, 211, 102, 0.55);
+      text-decoration: none;
+    }
+
+    .wpp-icon-link:hover {
+      background: var(--whatsapp-dark);
+      color: #fff;
     }
 
     .container {
@@ -381,6 +400,17 @@
       margin-top: 6px;
     }
 
+
+    .checkout-modal { display:none; position:fixed; inset:0; z-index:9999; padding:18px; overflow-y:auto; background:rgba(0,0,0,.88); backdrop-filter:blur(7px); align-items:flex-start; justify-content:center; }
+    .checkout-modal.open { display:flex; }
+    .checkout-panel { width:100%; max-width:760px; margin:20px auto; }
+    .checkout-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .btn-close-modal { border:1px solid var(--border); border-radius:9px; padding:8px 12px; color:#fff; background:#242438; cursor:pointer; font-weight:800; }
+    .payment-step,.receipt-step { margin-top:16px; padding:16px; border-radius:12px; border:1px solid rgba(255,208,0,.45); background:rgba(255,208,0,.07); }
+    .payment-step p,.receipt-step p { margin:7px 0 12px; color:var(--text-muted); }
+    .btn-payment { display:inline-flex; width:100%; justify-content:center; padding:14px; border-radius:10px; background:var(--neon-gold); color:#17120a; text-decoration:none; font-weight:900; text-align:center; }
+    .receipt-step { border-color:var(--whatsapp); background:rgba(37,211,102,.08); }
+    .receipt-step .btn-wpp-neon { margin-top:8px; }
     /* Painel de pedido detalhado */
     .checkout-panel {
       background: var(--bg-card);
@@ -635,12 +665,15 @@
 
   <header class="neon-hero">
     <img class="logo-slot" src="logo.png" alt="Logo Adega Irmãos Oliveira" onerror="this.style.display='none'" />
-    <div class="promo-pill">🔥 Só por Hoje • Promoção Relâmpago</div>
+    <div class="promo-pill">📅 Reserva Antecipada • Fim de Semana</div>
     <h1>Adega Irmãos Oliveira</h1>
-    <p class="subtitle">DRINKS GELADOS NO ESTILO FESTA • PEÇA AGORA</p>
+    <p class="subtitle">DRINKS GELADOS NO ESTILO FESTA • RESERVE O SEU</p>
     <div class="info-bar">
       📍 <strong>Rua Pouso Alegre, 65</strong> — Jardim Paraíso, Guarulhos, SP<br />
-      📞 WhatsApp de Pedidos: <strong>(31) 98585-4150</strong> • Horário normal: Qui a Dom, <strong>22h às 04h</strong>
+      Horário normal: Qui a Dom, <strong>22h às 04h</strong><br />
+      <a class="wpp-icon-link" href="https://wa.me/5531985854150" target="_blank" rel="noopener" title="Chamar no WhatsApp" aria-label="Chamar no WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.19-1.59-1.19-3.03 0-1.44.75-2.15 1.02-2.44.27-.29.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.08.15.12.32.02.52-.1.2-.15.32-.29.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+      </a>
     </div>
   </header>
 
@@ -658,8 +691,8 @@
   <main class="container">
     <div class="top-cta-box">
       <div class="top-cta-text">
-        <strong>⚡ Promoção válida SÓ POR HOJE na Adega Irmãos Oliveira!</strong>
-        <span>Escolha um item abaixo ou já chame direto no WhatsApp para garantir o seu.</span>
+        <strong>📅 Reserve antecipado para o fim de semana na Adega Irmãos Oliveira!</strong>
+        <span>Garanta o seu pedido com antecedência: escolha um combo e chame no WhatsApp ou selecione para finalizar a reserva.</span>
       </div>
       <div style="min-width: 220px; flex: 0 1 auto;">
         <a id="top-wpp-btn" class="btn-wpp-neon" href="#" target="_blank" rel="noopener">
@@ -668,23 +701,31 @@
       </div>
     </div>
 
-    <!-- Cards exclusivos da promoção de hoje -->
-    <section class="promo-grid" id="promo-grid" aria-label="Itens da promoção de hoje"></section>
+    <!-- Cards da reserva antecipada -->
+    <section class="promo-grid" id="promo-grid" aria-label="Itens da reserva antecipada para o fim de semana"></section>
 
     <aside class="obs-box" aria-label="Observações de entrega e retirada">
-      <p><strong>Taxa fixa de entrega (até 4 km):</strong> R$ 6,50, paga individualmente (o cliente deve solicitar o link de pagamento na hora da entrega).</p>
-      <p><strong>Combo total:</strong> A entrega já está inclusa e o link de pagamento já vai com o valor completo.</p>
-      <p><strong>Retirada no local:</strong> Também aceitamos retirada no endereço mediante agendamento.</p>
+      <p><strong>Taxa fixa de entrega (até 4 km):</strong> R$ 6,50. A taxa é cobrada separadamente do valor da bebida: depois de pagar o pedido, solicite pelo WhatsApp o link de pagamento da taxa de entrega e pague antes da entrega.</p>
+      <p><strong>Retirada no local:</strong> Também aceitamos retirada no endereço, mas é necessário agendar antes pelo WhatsApp.</p>
     </aside>
 
     <!-- Painel completo de pedido, endereço e pagamento -->
+    <div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
     <section class="checkout-panel" id="checkout-panel">
-      <h2>Finalizar Pedido da Promoção de Hoje</h2>
+      <div class="checkout-head">
+        <h2 id="checkout-title">Finalizar pedido</h2>
+        <button type="button" class="btn-close-modal" id="close-checkout">✕ Fechar</button>
+      </div>
       <p class="selected-summary" id="selected-summary">Carregando opção...</p>
 
       <h3 class="step-title">1. Escolha o sabor do gelo saborizado</h3>
       <div class="ice-grid" id="ice-grid"></div>
       <p class="warn" id="ice-warn">Selecione 1 sabor de gelo para liberar o endereço de entrega.</p>
+
+      <h3 class="step-title">Sabor do energético — marca BALY</h3>
+      <p>Escolha uma das opções disponíveis:</p>
+      <div class="ice-grid" id="energy-grid"></div>
+      <p class="warn" id="energy-warn">Selecione o sabor do energético BALY.</p>
 
       <div id="addr-area" class="locked">
         <h3 class="step-title">2. Endereço de entrega ou retirada</h3>
@@ -706,66 +747,55 @@
             <input id="addr-district" type="text" placeholder="Seu bairro" autocomplete="off" />
           </div>
           <div>
+            <label for="addr-city">Cidade *</label>
+            <input id="addr-city" type="text" placeholder="Sua cidade" autocomplete="address-level2" />
+          </div>
+          <div>
+            <label for="addr-state">Estado (UF) *</label>
+            <input id="addr-state" type="text" maxlength="2" placeholder="Ex.: SP" autocomplete="address-level1" />
+          </div>
+          <div class="addr-wide">
             <label for="addr-complement">Complemento / ponto de referência</label>
             <input id="addr-complement" type="text" placeholder="Opcional (ex.: apto, portão)" autocomplete="off" />
           </div>
         </div>
-        <p class="warn" id="addr-warn">Preencha CEP, rua, número e bairro para liberar as formas de pagamento.</p>
+        <p class="warn" id="addr-warn">Preencha CEP, rua, número, bairro, cidade e estado para liberar o pagamento.</p>
       </div>
 
       <div id="pay-area" class="locked">
-        <h3 class="step-title">3. Forma de pagamento</h3>
-        <div class="payment-options" id="payment-options">
-          <label class="pay-box opt">
-            <strong><input type="radio" name="pay" value="store" /> Pagar na loja pelo WhatsApp</strong>
-            Combine o pagamento diretamente com a loja no WhatsApp.
-          </label>
-          <label class="pay-box opt">
-            <strong><input type="radio" name="pay" value="infinitepay" /> Link InfinitePay</strong>
-            Pagamento online via link InfinitePay.
-            <!-- Troque '#' pelo link real da InfinitePay quando enviar -->
-            <div>
-              <a id="infinitepay-btn" class="infinitepay-link" href="#" target="_blank" rel="noopener" hidden>
-                Abrir link InfinitePay
-              </a>
-            </div>
-          </label>
-          <label class="pay-box opt">
-            <strong><input type="radio" name="pay" value="debito" /> Débito</strong>
-            Pagamento com cartão de débito na entrega ou retirada.
-          </label>
-          <label class="pay-box opt">
-            <strong><input type="radio" name="pay" value="credito" /> Crédito</strong>
-            Pagamento com cartão de crédito na entrega ou retirada.
-          </label>
-          <label class="pay-box opt">
-            <strong><input type="radio" name="pay" value="dinheiro" /> Dinheiro</strong>
-            Pagamento em dinheiro (avise na mensagem se precisar de troco).
-          </label>
+        <h3 class="step-title">3. Pagamento seguro pela InfinitePay</h3>
+        <div class="payment-step">
+          <strong id="payment-summary">Seu pedido está quase pronto.</strong>
+          <p>Confira o combo, o valor e o endereço. Clique para abrir o pagamento da InfinitePay em uma nova aba.</p>
+          <a id="infinitepay-btn" class="btn-payment" href="#" target="_blank" rel="noopener" hidden>💳 Abrir pagamento InfinitePay</a>
+          <p id="payment-link-warning" class="warn">O link de pagamento deste combo ainda precisa ser configurado pela loja.</p>
         </div>
-
-        <label for="wpp-message">Mensagem pronta para enviar no WhatsApp (você pode editar):</label>
-        <textarea id="wpp-message"></textarea>
-
-        <a id="main-wpp-btn" class="btn-wpp-neon disabled" href="#" target="_blank" rel="noopener" aria-disabled="true">
-          📲 Chama no WhatsApp
-        </a>
-
+        <div class="receipt-step" id="receipt-step" hidden>
+          <strong>Pagamento realizado?</strong>
+          <p>Depois de pagar, volte para esta página e envie o comprovante pelo WhatsApp para a loja confirmar seu pedido.</p>
+          <label for="wpp-message">Mensagem que será enviada:</label>
+          <textarea id="wpp-message" readonly></textarea>
+          <a id="main-wpp-btn" class="btn-wpp-neon" href="#" target="_blank" rel="noopener">📲 Enviar comprovante pelo WhatsApp</a>
+        </div>
         <div class="feedback-banner" id="feedback-banner" role="status"></div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer>
     <p><strong>Adega Irmãos Oliveira</strong> — Rua Pouso Alegre, nº 65, Jardim Paraíso, Guarulhos, SP</p>
-    <p>Contato / WhatsApp: <strong>(31) 98585-4150</strong> • Horário padrão: Quinta a Domingo, das 22h às 04h</p>
+    <p>Horário padrão: Quinta a Domingo, das 22h às 04h</p>
     <p>Formas de pagamento: Loja via WhatsApp | Link InfinitePay | Débito, Crédito ou Dinheiro</p>
 
     <div class="social-links" aria-label="Redes sociais">
       <a href="#" target="_blank" rel="noopener">Instagram</a>
       <a href="#" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.facebook.com/share/1EBL7UHN3T/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://wa.me/5531985854150" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://wa.me/5531985854150" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.19-1.59-1.19-3.03 0-1.44.75-2.15 1.02-2.44.27-.29.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.08.15.12.32.02.52-.1.2-.15.32-.29.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+        WhatsApp
+      </a>
     </div>
   </footer>
 
@@ -773,7 +803,7 @@
     (function () {
       "use strict";
 
-      // Dados principais da adega e da promoção de hoje
+      // Dados principais da adega e da reserva antecipada
       const WHATSAPP_NUMBER = "5531985854150";
       const STORE_ADDRESS = "Rua Pouso Alegre, 65 — Jardim Paraíso, Guarulhos, SP";
 
@@ -797,8 +827,7 @@
         dinheiro: "Dinheiro"
       };
 
-      // Itens solicitados na promoção de hoje
-      // paymentUrl pode ser substituído pelos links reais quando você enviar
+      // Itens com seus respectivos links reais da InfinitePay
       const PROMO_ITEMS = [
         {
           id: "gin-individual",
@@ -811,7 +840,7 @@
             "✅ Gelo saborizado",
             "✅ Complemento com energético"
           ],
-          paymentUrl: "#"
+          paymentUrl: "https://loja.infinitepay.io/anderson-jose-x38/lem0354-copo-500-ml-gin"
         },
         {
           id: "vodka-individual",
@@ -824,7 +853,7 @@
             "✅ Gelo saborizado",
             "✅ Complemento com energético"
           ],
-          paymentUrl: "#"
+          paymentUrl: "https://loja.infinitepay.io/anderson-jose-x38/fbs3534-copo-500-ml-gin-copia-copia"
         },
         {
           id: "combo-os-dois",
@@ -836,13 +865,14 @@
             "✅ 1 Gin individual completo",
             "✅ 1 Vodka individual completa"
           ],
-          paymentUrl: "#"
+          paymentUrl: "https://loja.infinitepay.io/anderson-jose-x38/prg2882-copo-500-ml-gin-copia"
         }
       ];
 
       // Estado da aplicação
       let selectedItem = PROMO_ITEMS[0];
       let selectedIce = null;
+      let selectedEnergy = null;
       let selectedPay = null;
 
       // Referências de elementos DOM
@@ -851,6 +881,8 @@
       const summaryEl = $("selected-summary");
       const iceGridEl = $("ice-grid");
       const iceWarnEl = $("ice-warn");
+      const energyGridEl = $("energy-grid");
+      const energyWarnEl = $("energy-warn");
       const addrAreaEl = $("addr-area");
       const addrWarnEl = $("addr-warn");
       const payAreaEl = $("pay-area");
@@ -859,12 +891,18 @@
       const mainWppBtnEl = $("main-wpp-btn");
       const topWppBtnEl = $("top-wpp-btn");
       const feedbackEl = $("feedback-banner");
+      const checkoutModalEl = $("checkout-modal");
+      const receiptStepEl = $("receipt-step");
+      const paymentSummaryEl = $("payment-summary");
+      const paymentWarningEl = $("payment-link-warning");
 
       const addrInputs = {
         cep: $("addr-cep"),
         number: $("addr-number"),
         street: $("addr-street"),
         district: $("addr-district"),
+        city: $("addr-city"),
+        state: $("addr-state"),
         complement: $("addr-complement")
       };
 
@@ -895,28 +933,33 @@
           number: addrInputs.number.value.trim(),
           street: addrInputs.street.value.trim(),
           district: addrInputs.district.value.trim(),
+          city: addrInputs.city.value.trim(),
+          state: addrInputs.state.value.trim().toUpperCase(),
           complement: addrInputs.complement.value.trim()
         };
       }
 
       function isAddressValid(addr) {
-        return Boolean(addr.cep && addr.street && addr.number && addr.district);
+        return Boolean(addr.cep && addr.street && addr.number && addr.district && addr.city && addr.state);
       }
 
       function formatAddressLine(addr) {
         const parts = [`${addr.street}, ${addr.number}`];
         if (addr.complement) parts.push(addr.complement);
         parts.push(addr.district);
+        parts.push(`${addr.city}/${addr.state}`);
         parts.push(`CEP ${addr.cep}`);
         return parts.join(" - ");
       }
 
       function buildDefaultMessage(addr, addrReady) {
         const lines = [
-          "🔥 *PROMOÇÃO SÓ POR HOJE — ADEGA IRMÃOS OLIVEIRA*",
+          "📅 *RESERVA ANTECIPADA PARA O FIM DE SEMANA — ADEGA IRMÃOS OLIVEIRA*",
           "",
           `Item escolhido: *${selectedItem.title}* — *${formatBRL(selectedItem.price)}*`,
-          `Gelo saborizado: *${selectedIce || "A definir"}*`
+          `Gelo saborizado: *${selectedIce || "A definir"}*`,
+          `Energético BALY: *${selectedEnergy || "A definir"}*`,
+          `Valor pago: *${formatBRL(selectedItem.price)}*`
         ];
 
         if (addrReady) {
@@ -925,14 +968,7 @@
           lines.push(`Endereço da adega: ${STORE_ADDRESS}`);
         }
 
-        if (selectedPay) {
-          lines.push(`Forma de pagamento: *${PAY_LABELS[selectedPay]}*`);
-          if (selectedPay === "infinitepay" && selectedItem.paymentUrl && selectedItem.paymentUrl !== "#") {
-            lines.push(`Link de pagamento: ${selectedItem.paymentUrl}`);
-          }
-        }
-
-        lines.push("", "Gostaria de confirmar meu pedido da promoção de hoje!");
+        lines.push("Pagamento: *InfinitePay*", "", "Já realizei o pagamento pela InfinitePay. Segue o comprovante para confirmar meu pedido.");
         return lines.join("\n");
       }
 
@@ -946,8 +982,8 @@
 
             const listHtml = item.items.map((li) => `<li>${li}</li>`).join("");
             const quickMsg =
-              `🔥 *PROMOÇÃO SÓ POR HOJE — ADEGA IRMÃOS OLIVEIRA*\n\n` +
-              `Quero pedir: *${item.title}* (${formatBRL(item.price)})\n` +
+              `📅 *RESERVA ANTECIPADA PARA O FIM DE SEMANA — ADEGA IRMÃOS OLIVEIRA*\n\n` +
+              `Quero reservar: *${item.title}* (${formatBRL(item.price)})\n` +
               `Adega: ${STORE_ADDRESS}`;
 
             card.innerHTML = `
@@ -975,15 +1011,23 @@
               const found = PROMO_ITEMS.find((p) => p.id === btn.dataset.id);
               if (found) {
                 selectedItem = found;
+                selectedIce = null;
+                selectedEnergy = null;
+                selectedPay = "infinitepay";
+                Object.values(addrInputs).forEach((input) => input.value = "");
+                receiptStepEl.hidden = true;
+                checkoutModalEl.classList.add("open");
+                document.body.style.overflow = "hidden";
                 renderPromoCards();
+                renderIceChips();
+                renderEnergyChips();
                 syncCheckoutState(true);
-                $("checkout-panel").scrollIntoView({ behavior: "smooth", block: "start" });
               }
             });
           });
         } catch (err) {
           console.error("Erro ao renderizar cards da promoção:", err);
-          showFeedback("Não foi possível carregar os itens da promoção. Atualize a página.");
+          showFeedback("Não foi possível carregar os itens. Atualize a página.");
         }
       }
 
@@ -1007,55 +1051,68 @@
         }
       }
 
+      function renderEnergyChips() {
+        energyGridEl.innerHTML = "";
+        ["Tropical", "Melancia"].forEach((flavor) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = `ice-chip${selectedEnergy === flavor ? " active" : ""}`;
+          chip.textContent = `${flavor} — BALY`;
+          chip.addEventListener("click", () => {
+            selectedEnergy = flavor;
+            renderEnergyChips();
+            syncCheckoutState(true);
+          });
+          energyGridEl.appendChild(chip);
+        });
+      }
+
       function updateInfinitePayButton() {
         const hasValidUrl = Boolean(selectedItem.paymentUrl && selectedItem.paymentUrl !== "#");
-        if (selectedPay === "infinitepay" && hasValidUrl) {
-          infiniteBtnEl.href = selectedItem.paymentUrl;
-          infiniteBtnEl.hidden = false;
-        } else {
-          infiniteBtnEl.href = "#";
-          infiniteBtnEl.hidden = true;
-        }
+        infiniteBtnEl.href = hasValidUrl ? selectedItem.paymentUrl : "#";
+        infiniteBtnEl.hidden = !hasValidUrl;
+        paymentWarningEl.hidden = hasValidUrl;
+        paymentSummaryEl.textContent = `${selectedItem.title} — ${formatBRL(selectedItem.price)} | Gelo: ${selectedIce || "não selecionado"} | Energético BALY: ${selectedEnergy || "não selecionado"}`;
       }
 
       function syncCheckoutState(refreshMessage) {
         try {
           summaryEl.textContent =
             `Selecionado: ${selectedItem.title} — ${formatBRL(selectedItem.price)}` +
-            (selectedIce ? ` • Gelo: ${selectedIce}` : " • Escolha o sabor do gelo");
+            (selectedIce ? ` • Gelo: ${selectedIce}` : " • Escolha o sabor do gelo") +
+            (selectedEnergy ? ` • Energético BALY: ${selectedEnergy}` : " • Escolha o energético BALY");
 
           const iceReady = Boolean(selectedIce);
+          const energyReady = Boolean(selectedEnergy);
           iceWarnEl.hidden = iceReady;
-          addrAreaEl.classList.toggle("locked", !iceReady);
+          energyWarnEl.hidden = energyReady;
+          const choicesReady = iceReady && energyReady;
+          addrAreaEl.classList.toggle("locked", !choicesReady);
 
           const addr = getAddressData();
-          const addrReady = iceReady && isAddressValid(addr);
+          const addrReady = choicesReady && isAddressValid(addr);
           addrWarnEl.hidden = !iceReady || addrReady;
           payAreaEl.classList.toggle("locked", !addrReady);
-
           updateInfinitePayButton();
 
-          if (refreshMessage) {
-            msgEl.value = buildDefaultMessage(addr, addrReady);
+          if (refreshMessage && addrReady) {
+            msgEl.value = buildDefaultMessage(addr, true);
+            mainWppBtnEl.href = buildWppUrl(msgEl.value);
           }
-
-          const readyToSend = iceReady && addrReady && Boolean(selectedPay) && msgEl.value.trim().length > 0;
-          mainWppBtnEl.href = buildWppUrl(msgEl.value.trim());
-          mainWppBtnEl.classList.toggle("disabled", !readyToSend);
-          mainWppBtnEl.setAttribute("aria-disabled", String(!readyToSend));
         } catch (err) {
           console.error("Erro ao sincronizar estado do pedido:", err);
         }
       }
 
+
       function bindEvents() {
         try {
           const defaultTopMsg =
-            `🔥 *PROMOÇÃO SÓ POR HOJE — ADEGA IRMÃOS OLIVEIRA*\n\n` +
+            `📅 *RESERVA ANTECIPADA PARA O FIM DE SEMANA — ADEGA IRMÃOS OLIVEIRA*\n\n` +
             `• 🍸 GIN INDIVIDUAL – R$ 13,99\n` +
             `• 🥤 VODKA INDIVIDUAL – R$ 12,99\n` +
             `• 👉 COMBO OS DOIS – R$ 22,99\n\n` +
-            `Quero fazer meu pedido! Endereço da adega: ${STORE_ADDRESS}`;
+            `Quero fazer minha reserva! Endereço da adega: ${STORE_ADDRESS}`;
           topWppBtnEl.href = buildWppUrl(defaultTopMsg);
 
           addrInputs.cep.addEventListener("input", (e) => {
@@ -1064,29 +1121,30 @@
             syncCheckoutState(true);
           });
 
-          ["number", "street", "district", "complement"].forEach((key) => {
+          ["number", "street", "district", "city", "state", "complement"].forEach((key) => {
             addrInputs[key].addEventListener("input", () => syncCheckoutState(true));
           });
 
-          document.querySelectorAll('input[name="pay"]').forEach((radio) => {
-            radio.addEventListener("change", () => {
-              selectedPay = radio.value;
-              document.querySelectorAll(".pay-box.opt").forEach((box) => {
-                box.classList.toggle("active", box.contains(radio));
-              });
-              syncCheckoutState(true);
-              if (selectedPay === "infinitepay" && (!selectedItem.paymentUrl || selectedItem.paymentUrl === "#")) {
-                showFeedback("Link InfinitePay deste item será ativado assim que você enviar os links.");
-              }
-            });
+          infiniteBtnEl.addEventListener("click", (e) => {
+            if (!selectedItem.paymentUrl || selectedItem.paymentUrl === "#") {
+              e.preventDefault();
+              showFeedback("A loja precisa cadastrar o link real da InfinitePay para este combo.");
+              return;
+            }
+            receiptStepEl.hidden = false;
+            const addr = getAddressData();
+            msgEl.value = buildDefaultMessage(addr, true);
+            mainWppBtnEl.href = buildWppUrl(msgEl.value);
           });
 
-          msgEl.addEventListener("input", () => syncCheckoutState(false));
-
-          mainWppBtnEl.addEventListener("click", (e) => {
-            if (mainWppBtnEl.classList.contains("disabled")) {
-              e.preventDefault();
-              showFeedback("Complete o sabor do gelo, o endereço obrigatório e a forma de pagamento para enviar.");
+          $("close-checkout").addEventListener("click", () => {
+            checkoutModalEl.classList.remove("open");
+            document.body.style.overflow = "";
+          });
+          checkoutModalEl.addEventListener("click", (e) => {
+            if (e.target === checkoutModalEl) {
+              checkoutModalEl.classList.remove("open");
+              document.body.style.overflow = "";
             }
           });
         } catch (err) {
